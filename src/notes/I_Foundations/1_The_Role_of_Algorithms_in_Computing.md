@@ -23,13 +23,13 @@ Only when these conditions are satisfied can the algorithm be said to have **sol
 - In scientific research, data analysis, modelling and simulations.
 - Data transmission on the Internet.
 - Cryptography
-- Resource allocation in commerical enterprises.
+- Resource allocation in commercial enterprises.
 - Image classification and recognition.
 - File compression.
 
-### Data Structues
+### Data Structures
 
-A **data structure** is a way to store and organise data in order to facilitate access and modification. Using the right data structure is an important part of algorithm design. We will discuss common data structures, as well as their strengths and limiations.
+A **data structure** is a way to store and organize data in order to facilitate access and modification. Using the right data structure is an important part of algorithm design. We will discuss common data structures, as well as their strengths and limitations.
 
 ### Technique
 
@@ -41,13 +41,13 @@ While the focus of this book is on efficient (how fast) algorithms, there are so
 
 ### Alternative computing models
 
-Processor clock speeds have increased significantly for many years but pyhsical limitations prevent further progress (lest the chips melt). Modern computers come with more than processing chips called **cores**. This allows them to execute instructions in *parallel*, thus increasing overall computation speeds. Some algorithms have also been developed with such multicore computers in mind. They are referred to *task-parallel* algorithms, and are discussed in this book.
+Processor clock speeds have increased significantly for many years but physical limitations prevent further progress (lest the chips melt). Modern computers come with more than processing chips called **cores**. This allows them to execute instructions in *parallel*, thus increasing overall computation speeds. Some algorithms have also been developed with such multi-core computers in mind. They are referred to *task-parallel* algorithms, and are discussed in this book.
 
-Additionally, while most problems assume that all input data are avaialble at the time the algorithm begins to run, modern computing has given rise to real-time computations (e.g. autonomous traffic control, scheduling tasks, etc.) where algorithms are expected to run efficiently with current input as well as with future input whose arrival time is not known. These type of algorithms are known as **online algorithms**, and are examined in this book.
+Additionally, while most problems assume that all input data are available at the time the algorithm begins to run, modern computing has given rise to real-time computations (e.g. autonomous traffic control, scheduling tasks, etc.) where algorithms are expected to run efficiently with current input as well as with future input whose arrival time is not known. These type of algorithms are known as **online algorithms**, and are examined in this book.
 
 ## 1.2 Algorithms as a technology
 
-Modern computers are incredibly fast, however, this does not elimnate the need for efficient algorithms. On one hand, the size of data processed has also increased enormously increasing the need for effiicient algorithms, and on the other hand, better algorithms save time and cost.
+Modern computers are incredibly fast, however, this does not eliminate the need for efficient algorithms. On one hand, the size of data processed has also increased enormously increasing the need for efficient algorithms, and on the other hand, better algorithms save time and cost.
 
 In a hypothetical case, where computers become infinitely fast, we would still need algorithms to ensure that a solution, at least terminates, and does so with the correct answer. 
 
@@ -59,4 +59,4 @@ As we will see, efficient algorithms can reduce the time to solve a problem by i
 
 The last paragraph shows that an efficient algorithm is much as a tool as a skilled programmer or a better hardware. Over the years, as other technologies have been improved, algorithms to solve common problems have evolved significantly too to handle large data processing.
 
-While some problems may not place strict requirements on algorithms (e.g simple web application), it is often the case that the underlying complexities must have been built upon with efficient algorithmic design in mind. This includes: the programming language we use, GUI, network, and even advanced computer hardware architecures. Even, emerging fields like data science and machine learning, which essentially finds solution using approaches like pattern inference, and learning a solution are basically a collection of algorithms that make prediction based on observable patterns. Thus, algorithmic knowledge is very crucial to any programmer.
+While some problems may not place strict requirements on algorithms (e.g simple web application), it is often the case that the underlying complexities must have been built upon with efficient algorithmic design in mind. This includes: the programming language we use, GUI, network, and even advanced computer hardware architectures. Even, emerging fields like data science and machine learning, which essentially finds solution using approaches like pattern inference, and learning a solution are basically a collection of algorithms that make prediction based on observable patterns. Thus, algorithmic knowledge is very crucial to any programmer.
