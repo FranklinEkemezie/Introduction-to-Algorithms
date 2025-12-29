@@ -1,0 +1,6 @@
+build/*
+
+testing/**/inputs/*
+testing/**/outputs/*
+
+.vscode/*
