@@ -14,12 +14,12 @@ def main():
 
     time_start = time()
 
-    print(f"Sorting numbers using insertion sort...")
+    print("Sorting numbers using insertion sort...")
     insertion_sort(input, len(input))
 
     time_end = time()
 
-    print(f"Sorting completed in {time_end - time_start}.")
+    print(f"Sorting completed in {time_end - time_start} seconds.")
 
     # print output
     if (len(argv) <= 2):
