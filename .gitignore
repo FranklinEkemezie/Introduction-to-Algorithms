@@ -9,3 +9,7 @@ testing/**/outputs/*
 
 # Python
 **/__pycache__/**
+
+# Binaries
+**/*.exe
+**/*.pdb
