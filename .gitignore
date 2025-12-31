@@ -1,6 +1,11 @@
 build/*
 
+# Test Data
 testing/**/inputs/*
 testing/**/outputs/*
 
+# IDE & Editors Files
 .vscode/*
+
+# Python
+**/__pycache__/**
