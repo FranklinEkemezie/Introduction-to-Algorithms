@@ -105,4 +105,6 @@ void print_output_to_file(const char* output_file_path, int input[], int input_s
 
     printf("Printing output to file [%s]...\n", output_file_path);
     print_output_to_stream(output_file, input, input_size);
+
+    fclose(output_file);
 }
