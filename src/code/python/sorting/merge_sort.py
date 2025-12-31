@@ -45,12 +45,8 @@ def merge(A: list, p: int, q: int, r: int):
     n_L = q - p + 1         # length of left subarray
     n_R = r - q             # length of right subarray
 
-    try:
-        A_left  = [A[p + i] for i in range(n_L)]
-        A_right = [A[q + 1 + i] for i in range(n_R)]
-    except:
-        print(p, q, r, n_L, n_R)
-        exit(1)
+    A_left  = [A[p + i] for i in range(n_L)]
+    A_right = [A[q + 1 + i] for i in range(n_R)]
     
     i = j = 0
     k = p
