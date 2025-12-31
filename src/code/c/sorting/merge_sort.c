@@ -13,6 +13,12 @@ int main(int argc, char* argv[])
     int input_size = validate_input(input_file_path);
 
     int *input = malloc(sizeof(int) * input_size);
+    if (input == NULL)
+    {
+        printf("Could not allocate memory for input for input size: %i\n.", input_size);
+        exit(1);
+    }
+
     parse_input(input_file_path, input);
 
     // initiate timer
@@ -60,7 +66,18 @@ void merge(int A[], int p, int q, int r)
     int n_R = r - q;        // length of right subarray
 
     int *A_left  = malloc(sizeof(int) * n_L);
+    if (A_left == NULL)
+    {
+        printf("Could not allocate memory for A[p:q] of length: %i.\n", n_L);
+        exit(1);
+    }
+
     int *A_right = malloc(sizeof(int) * n_R);
+    if (A_right == NULL)
+    {
+        printf("Could not allocate memory for A[q + 1: r] of length: %i.\n", n_R);
+        exit(1);
+    }
 
     // Copy A[p:q] into A_left
     for (int i = 0; i < n_L; i++)
