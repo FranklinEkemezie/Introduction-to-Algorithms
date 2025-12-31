@@ -86,9 +86,9 @@ void merge(int A[], int p, int q, int r)
     }
 
     // Copy A[q + 1:r] into A_right
-    for (int i = 0; i < n_R; i++)
+    for (int j = 0; j < n_R; j++)
     {
-        A_right[i] = A[q + 1 + i];
+        A_right[j] = A[q + 1 + j];
     }
 
     int i, j, k;
@@ -107,6 +107,7 @@ void merge(int A[], int p, int q, int r)
             A[k] = A_right[j];
             j++;
         }
+
         k++;
     }
 
@@ -120,11 +121,10 @@ void merge(int A[], int p, int q, int r)
     // copy remaining values in right subarray
     while (j < n_R)
     {
-        A[k] = A_right[i];
+        A[k] = A_right[j];
         j++, k++;
     }
 
     free(A_left);
     free(A_right);
-
 }
