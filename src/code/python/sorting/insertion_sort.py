@@ -6,7 +6,7 @@ def main():
 
     if (len(argv) <= 1):
         print("Invalid syntax.")
-        print(f"Syntax: {argv[0]} [input file]")
+        print(f"Syntax: python {argv[0]} [input file]")
         exit(1)
 
     input_file_path = argv[1]
