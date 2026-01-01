@@ -1,29 +1,31 @@
 from math import floor
-from helpers import parse_input, print_output, print_output_to_file
+from helpers import parse_input, print_output, print_output_to_file, test_sorting_algorithm
 from sys import argv
 from time import time
 
 def main():
 
-    if (len(argv) <= 1):
+    argc = len(argv)
+    if (argc <= 1):
         print("Invalid syntax.")
         print(f"Syntax: python {argv[0]} [input file]")
         exit(1)
 
     input_file_path = argv[1]
-    input = parse_input(input_file_path)
+    input           = parse_input(input_file_path)
+    input_size      = len(input)
 
     time_start = time()
 
     print(f"Sorting numbers using merge sort...")
-    merge_sort(input, 0, len(input) - 1)
+    merge_sort(input, 0, input_size - 1)
 
     time_end = time()
 
     print(f"Sorting completed in {time_end - time_start}.")
 
     # print output
-    if (len(argv) <= 2):
+    if (argc <= 2):
         print_output(input)
     else:
         print_output_to_file(argv[2], input)
