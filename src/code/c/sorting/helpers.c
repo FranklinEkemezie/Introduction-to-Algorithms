@@ -1,7 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 
 #include "helpers.h"
+
 
 char* get_input_file_path(const unsigned int argc, char* argv[])
 {
@@ -107,4 +109,20 @@ void print_output_to_file(const char* output_file_path, int input[], int input_s
     print_output_to_stream(output_file, input, input_size);
 
     fclose(output_file);
+}
+
+bool test_sorting_algorithm(int input[], int input_size)
+{
+
+    for (int i = 0; i < input_size - 1; i++)
+    {
+        if (input[i] <= input[i + 1]) continue;
+
+        fprintf(stderr, "Test: Sorting algorithm is incorrect: %i > %i.\n", input[i], input[i + 1]);
+        return false;
+    }
+
+    printf("Test: Sorting algorithm is correct.\n");
+    return true;
+
 }

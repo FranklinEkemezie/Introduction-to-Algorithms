@@ -2,6 +2,7 @@
 #define PARSE_NUMBER
 
 #include <stdio.h>
+#include <stdbool.h>
 
 // Get the input file path from command line arguments
 char* get_input_file_path(const unsigned int argc, char* argv[]);
@@ -20,6 +21,9 @@ void print_output(int input[], int input_size);
 
 // Print output to file
 void print_output_to_file(const char* output_file_path, int input[], int input_size);
+
+// 
+bool test_sorting_algorithm(int input[], int input_size);
 
 
 #endif

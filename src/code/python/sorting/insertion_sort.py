@@ -26,6 +26,9 @@ def main():
         print_output(input)
     else:
         print_output_to_file(argv[2], input)
+
+    # test
+    test_sorting_algorithm(input)
     
 
 def insertion_sort(A, n):

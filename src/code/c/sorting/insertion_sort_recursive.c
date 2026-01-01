@@ -47,6 +47,11 @@ int main(int argc, char *argv[])
     {
         print_output_to_file(argv[2], input, input_size);
     }
+
+    // test
+    test_sorting_algorithm(input, input_size);
+
+    free(input);
 }
 
 void insertion_sort_recursive(int *A, int n)

@@ -23,7 +23,6 @@ function parseInput(string $inputFilePath): array {
             exit(1);
         }
 
-
         $input[] = (int) $line;
         $counter++;
     }
@@ -51,4 +50,18 @@ function printOutputToFile(string $outputFilePath, array $input): void {
     foreach ($input as $value) {
         fprintf($outputFile, "$value\n");
     }
+}
+
+function testSortingAlgorithm(array $input): bool {
+
+    for ($i = 0; $i < count($input) - 1; $i++) {
+        if ($input[$i] <= $input[$i + 1]) continue;
+
+        fprintf(STDERR, "Test: Sorting algorithm is incorrect: %d > %d.", 
+            $input[$i], $input[$i + 1]);
+        return false;
+    }
+
+    print("Test: Sorting algorithm is correct.");
+    return true;
 }

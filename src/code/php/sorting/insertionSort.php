@@ -33,6 +33,8 @@ function main(): void {
         printOutputToFile($argv[2], $input);
     }
 
+    testSortingAlgorithm($input);
+
 }
 
 function insertionSort(array &$A, int $n): void {

@@ -27,6 +27,9 @@ def main():
         print_output(input)
     else:
         print_output_to_file(argv[2], input)
+    
+    # Test
+    test_sorting_algorithm(input)
 
 # Merge Sort
 def merge_sort(A: list, p: int, r: int):

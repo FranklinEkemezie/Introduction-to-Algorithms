@@ -34,3 +34,17 @@ def print_output_to_file(output_file_path: str, input: list):
     with open(output_file_path, "w") as output_file:
         for i in range(len(input)):
             output_file.write(f"{input[i]}\n")
+
+# Test
+def test_sorting_algorithm(input: list) -> bool:
+    
+    for i in range(len(input) - 1):
+
+        if input[i] <= input[i + 1]:
+            continue
+
+        print(f"Test: Sorting algorithm is incorrect: {input[i]} > {input[i + 1]}.")
+        return False
+
+    print("Test: Sorting algorithm is correct.")
+    return True

@@ -31,6 +31,9 @@ function main() {
     } else {
         printOutputToFile($argv[2], $input);
     }
+
+    // Test
+    testSortingAlgorithm($input);
 }
 
 // Merge sort
