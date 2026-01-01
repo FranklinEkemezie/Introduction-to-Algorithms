@@ -17,7 +17,7 @@ int main(int argc, char *argv[])
     {
         fprintf(stderr, "Input size [%i] is too large.\n", input_size);
         fprintf(stderr, 
-            "Input size must be less than or equal to %i to prevent too much recursive depth or stack overflow.\n",
+            "Input size must be less than or equal to %i to prevent stack overflow.\n",
             MAX_INPUT_SIZE
         );
         exit(1);
