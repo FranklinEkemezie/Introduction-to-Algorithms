@@ -1,84 +1,57 @@
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <stdbool.h>
+#include <string.h>
+#include <time.h>
 
 #include "helpers.h"
 
-
-char* get_input_file_path(const unsigned int argc, char* argv[])
+void validate_args(const unsigned int argc, char *argv[])
 {
-
-    if (argc <= 1)
+    if (argc <= 2)
     {
         fprintf(stderr, "Invalid syntax.\n");
-        fprintf(stderr, "Syntax: %s [input file]\n", argv[0]);
+        fprintf(stderr, "Syntax: %s [algorithm] [input file]\n", argv[0]);
         exit(1);
     }
-
-    return argv[1];
 }
 
-int validate_input(const char* input_file_path)
+char *get_algorithm(char *argv[])
 {
-
-    FILE* input_file = fopen(input_file_path, "r");
-    if (input_file == NULL)
+    char *algorithm = argv[1];
+    if (
+        strcmp(algorithm, INSERTION_SORT) != 0 &&
+        strcmp(algorithm, INSERTION_SORT_RECURSIVE) &&
+        strcmp(algorithm, MERGE_SORT) != 0 &&
+        strcmp(algorithm, BUBBLE_SORT) != 0
+    )
     {
-        fprintf(stderr, "Could not open file.\n");
-        exit(1);
+        fprintf(stderr, "Invalid sort algorithm [%s] provided.\n", algorithm);
+        fprintf(stderr, "Valid sort algorithms: '%s', '%s', '%s', '%s.\n", 
+            INSERTION_SORT, INSERTION_SORT_RECURSIVE, MERGE_SORT, BUBBLE_SORT);
     }
 
-    int input_size = 0;
-    char line[256];
-    while(fgets(line, sizeof(line), input_file) != NULL)
-    {
-
-        int value;
-        if (sscanf(line, "%i", &value) != 1)
-        {
-
-            int line_number = input_size + 1;
-
-            fprintf(stderr, "Invalid input at line %i: %s\n", line_number, line);
-            exit(1);
-        }
-
-        input_size++;
-
-    }
-
-    fclose(input_file);
-
-    return input_size;
+    return algorithm;
 }
 
-void parse_input(const char* input_file_path, int* input)
+char* get_input_file_path(char* argv[])
 {
+    return argv[2];
+}
 
-    FILE* input_file = fopen(input_file_path, "r");
-    if (input_file == NULL)
-    {
-        fprintf(stderr, "Could not open file.\n");
-        exit(1);
-    }
+clock_t begin_sort(int input_size, char *algorithm)
+{
+    printf("Info: Sorting for %i inputs using %s...\n", input_size, algorithm);
+    return clock();
+}
 
-    int counter = 0;
-    char line[256];
-    while (fgets(line, sizeof(line), input_file) != NULL)
-    {
+double end_sort(clock_t clock_start)
+{
+    clock_t clock_end = clock();
+    double cpu_time_used = ((double) (clock_end - clock_start)) / CLOCKS_PER_SEC;
+    printf("Sort completed in %f seconds.\n", cpu_time_used);
 
-        int value;
-        
-        // We can safely parse the values since the
-        // values assuming they have been validated
-        sscanf(line, "%i", &value);
-
-        input[counter] = value;
-        counter++;
-    }
-
-    fclose(input_file);
-
+    return cpu_time_used;
 }
 
 void print_output_to_stream(FILE* file_stream, int input[], int input_size)
@@ -111,7 +84,7 @@ void print_output_to_file(const char* output_file_path, int input[], int input_s
     fclose(output_file);
 }
 
-bool test_sorting_algorithm(int input[], int input_size)
+bool test_sort(int input[], int input_size)
 {
 
     for (int i = 0; i < input_size - 1; i++)
